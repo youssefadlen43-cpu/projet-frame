@@ -1,0 +1,36 @@
+
+export const initialEtudiants = [
+  {
+    id: 1,
+    prenom: "Youssef",
+    nom: "Chebbah",
+    email: "youssefadlen43@gmail.com",
+    telephone: "+216 28373124",
+    filiere: "Génie Logiciel et Systèmes d’Information",
+    annee: 2,
+    groupe: "GLSI 2",
+    ville: "Mahdia",
+  },
+  {
+    id: 2,
+    prenom: "Slim",
+    nom: "Boubaker",
+    email: "slim@example.com",
+    telephone: "",
+    filiere: "Génie Logiciel et Systèmes d’Information",
+    annee: 2,
+    groupe: "GLSI 2",
+    ville: "Mahdia",
+  },
+  {
+    id: 3,
+    prenom: "Sarra",
+    nom: "Trabelsi",
+    email: "sarra@example.com",
+    telephone: "",
+    filiere: "Génie Logiciel et Systèmes d’Information",
+    annee: 2,
+    groupe: "GLSI 2",
+    ville: "Mahdia",
+  },
+];

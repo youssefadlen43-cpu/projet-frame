@@ -5,7 +5,7 @@
   padding: 20px;
 }
 
-/* Fiche étudiant */
+
 .fiche {
   background-color: #ffffff;
   border: 1px solid #dddddd;
@@ -54,7 +54,6 @@
   border-radius: 50%;
 }
 
-/* Navbar */
 .navbar {
   display: flex;
   gap: 24px;
@@ -71,7 +70,7 @@
   text-decoration: underline;
 }
 
-/* Recherche */
+
 .actions {
   margin: 20px 0;
 }
@@ -84,4 +83,21 @@
   border-radius: 6px;
   font-size: 15px;
   box-sizing: border-box;
+}
+
+.navbar {
+  display: flex;
+  gap: 25px;
+  padding: 15px;
+  background-color: #eeeeee;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: blue;
 }

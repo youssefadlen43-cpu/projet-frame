@@ -1,69 +1,46 @@
+
 import { useState } from "react";
-import image from "../assets/hero.png";
+import { Link } from "react-router-dom";
 
+function StudentCard({ etudiant, onSupprimer }) {
+  const [coordonneesVisibles, setCoordonneesVisibles] =
+    useState(false);
 
-
-function StudentCard({
-  prenom,
-  nom,
-  email,
-  telephone,
-  filiere,
-  anneeEtude,
-  groupe,
-  onSupprimer,
-  ville = "Non renseignée"
-}) {
-    const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
-    function basculerInformations() {
-      setCoordonneesVisibles(!coordonneesVisibles);
-}
-  return(
-
+  return (
     <div className="fiche">
-  <h1>Fiche étudiant</h1>
-  <p>
-  <strong>Prénom :</strong> {prenom}
-</p>
+      <h2>Fiche étudiant</h2>
 
- 
-  <p>
-    <strong>Nom :</strong> {nom}
-  </p>
+      <p>Prénom : {etudiant.prenom}</p>
+      <p>Nom : {etudiant.nom}</p>
+      <p>Filière : {etudiant.filiere}</p>
+      <p>Année : {etudiant.annee}</p>
 
-   {coordonneesVisibles && (
-  <>
-    <p><strong>Email :</strong> {email}</p>
-    <p><strong>Téléphone :</strong> {telephone}</p>
-  </>
-)}
+      {coordonneesVisibles && (
+        <>
+          <p>Email : {etudiant.email}</p>
+          <p>Téléphone : {etudiant.telephone}</p>
+          <p>Ville : {etudiant.ville}</p>
+        </>
+      )}
 
+      <button
+        onClick={() =>
+          setCoordonneesVisibles(!coordonneesVisibles)
+        }
+      >
+        {coordonneesVisibles
+          ? "Masquer les coordonnées"
+          : "Afficher les coordonnées"}
+      </button>
 
-      <p>
-        <strong>Filière :</strong> {filiere}
-      </p>
+      <button onClick={() => onSupprimer(etudiant.id)}>
+        Supprimer
+      </button>
 
-      <p>
-        <strong>Année d’étude :</strong> {anneeEtude}
-      </p>
-
-      <p>
-        <strong>Groupe :</strong> {groupe}
-      </p>
-
-      <p>
-        <strong>Ville :</strong> {ville}
-      </p>
-    
-    <button onClick={basculerInformations}>
-  {coordonneesVisibles
-    ? "Masquer les coordonnées"
-    : "Afficher les coordonnées"}
-</button>
-<button onClick={() => onSupprimer(email)}>
-  Supprimer
-</button>
-</div>
+      <Link to={`/etudiants/${etudiant.id}`}>
+        Voir les détails
+      </Link>
+    </div>
   );
 }
 
